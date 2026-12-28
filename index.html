@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Study Companion</title>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+<style>
+:root{color-scheme:dark;--bg:#101b2a;--panel:#1b2b3f;--ink:#f4f1e8;--muted:#b9c8d7;--gold:#f2c86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui}
+main{max-width:1000px;margin:auto;padding:24px}h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.1}a{color:var(--gold)}
+header{padding:3rem 0}section{margin:2rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+article,.practice,.chat{background:var(--panel);padding:1.5rem;border:1px solid #3a4e64;border-radius:16px}
+p{color:var(--muted)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+summary{color:var(--gold);cursor:pointer}:focus-visible{outline:3px solid white;outline-offset:3px}
+aiconnect-chat{display:block;--aic-inline-height:560px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Think clearly. Play confidently.</p>
+<h1>Chess Study Companion</h1>
+<p>Build a practical thinking routine, test an idea, then talk it through with an AI study partner.</p>
+</header>
+<section aria-labelledby="routine"><h2 id="routine">A simple move routine</h2><div class="grid">
+<article><h3>01 / Look</h3><p>What changed on the last move? Check both kings and any undefended pieces.</p></article>
+<article><h3>02 / Consider</h3><p>Scan checks, captures and threats for both sides. Choose a few candidate moves.</p></article>
+<article><h3>03 / Verify</h3><p>For each candidate, imagine the opponent's best reply. Is your move still safe?</p></article>
+</div></section>
+<section class="practice" aria-labelledby="puzzle">
+<p class="eyebrow">Try it / Knight fork</p><h2 id="puzzle">One move, two targets</h2>
+<p>White: king g1, knight f5. Black: king g8, queen c8. White to move. Can you find a check that also attacks the queen?</p>
+<pre aria-hidden="true" style="font:1.3rem/1.4 monospace;overflow:auto">
+8  . . q . . . k .
+7  . . . . . . . .
+6  . . . . . . . .
+5  . . . . . N . .
+4  . . . . . . . .
+3  . . . . . . . .
+2  . . . . . . . .
+1  . . . . . . K .
+   a b c d e f g h
+</pre>
+<p>Uppercase pieces are White; lowercase pieces are Black.</p>
+<details><summary>Reveal the idea</summary><p>1. Ne7+ forks the king on g8 and queen on c8. The king must escape the knight's check; the knight still attacks the queen.</p></details>
+</section>
+<section class="chat" aria-labelledby="coach"><p class="eyebrow">Powered by AI Connect</p><h2 id="coach">Talk it through</h2>
+<p>Connect an  AI account to study. Describe other positions explicitly and verify suggested moves: AI can make mistakes.</p>
+<aiconnect-chat variant="inline" heading="Chess study partner" credit
+system="You are a friendly chess study partner. Teach in small steps. The practice position is White king g1 and knight f5; Black king g8 and queen c8; White to move. Ask for other positions and encourage users to verify moves."
+suggestions='["Explain the knight fork","Help me make a study plan"]'></aiconnect-chat>
+<noscript>Enable JavaScript to use the AI study partner.</noscript>
+</section>
+</main>
+</body>
+</html>
